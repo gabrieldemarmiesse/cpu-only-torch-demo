@@ -1,0 +1,48 @@
+[project]
+name = "cpu-only-torch-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.8.0",
+    "torch-max-backend",
+    "mblack==25.6.0.dev2025090405",
+    "max==25.6.0.dev2025090405",
+    "max-core==25.6.0.dev2025090405",
+    "mojo-compiler==0.25.6.0.dev2025090405",
+    "torchvision>=0.23.0",
+    "pillow>=11.3.0",
+    "requests>=2.32.5",
+]
+
+[tool.uv.sources]
+torch-max-backend = { git = "https://github.com/gabrieldemarmiesse/torch-max-backend.git" }
+max = [
+    { index = "modular-nightly" },
+]
+mblack = [
+    { index = "modular-nightly" },
+]
+max-core = [
+    { index = "modular-nightly" },
+]
+mojo-compiler = [
+    { index = "modular-nightly" },
+]
+torch = [
+  { index = "pytorch-cpu" },
+]
+torchvision = [
+  { index = "pytorch-cpu" },
+]
+
+[[tool.uv.index]]
+name = "modular-nightly"
+url = "https://dl.modular.com/public/nightly/python/simple/"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
